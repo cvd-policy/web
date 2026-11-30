@@ -1,40 +1,32 @@
+import { getContext } from "svelte";
 import { en } from "./dict/en.js";
 import { de } from "./dict/de.js";
-
-export const LANGS = ["en", "de"] as const;
-export type Lang = (typeof LANGS)[number];
+import type { Lang } from "./routes.js";
 
 const DICTS: Record<Lang, Record<string, string>> = { en, de };
-const STORAGE_KEY = "cvd-policy.lang";
+const LOCALE = Symbol("locale");
 
-const isLang = (value: unknown): value is Lang => LANGS.includes(value as Lang);
-
-function initial(): Lang {
-  try {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    if (isLang(stored)) return stored;
-  } catch {
-    // Storage can be blocked; English is the default anyway.
-  }
-  return "en";
+export function withLocale(lang: Lang): Map<symbol, Locale> {
+  const dict = DICTS[lang];
+  return new Map([[LOCALE, {
+    ...translator(lang),
+    lang,
+    has: (key) => key in dict || key in DICTS.en,
+    formatDate: (value) => {
+      const parsed = new Date(value);
+      if (Number.isNaN(parsed.getTime())) return value;
+      return parsed.toLocaleDateString(lang === "de" ? "de-DE" : "en-GB", {
+        year: "numeric", month: "long", day: "numeric",
+      });
+    },
+  }]]);
 }
 
-let current = $state<Lang>(initial());
-
-export const i18n = {
-  get lang(): Lang {
-    return current;
-  },
-  set(lang: Lang) {
-    current = lang;
-    document.documentElement.lang = lang;
-    try {
-      localStorage.setItem(STORAGE_KEY, lang);
-    } catch {
-      // A rejected write only costs the preference on the next visit.
-    }
-  },
-};
+export function useLocale(): Locale {
+  const context = getContext<Locale>(LOCALE);
+  if (!context) throw new Error("Missing page locale");
+  return context;
+}
 
 function fill(template: string, params?: Record<string, string | number>): string {
   if (!params) return template;
@@ -43,53 +35,10 @@ function fill(template: string, params?: Record<string, string | number>): strin
   );
 }
 
-function lookup(lang: Lang, key: string, params?: Record<string, string | number>): string {
-  return fill(DICTS[lang][key] ?? DICTS.en[key] ?? key, params);
-}
-
-/** Looks up a key, falling back to English and then to the key itself. */
-export function t(key: string, params?: Record<string, string | number>): string {
-  return lookup(current, key, params);
-}
-
 const PLURAL_RULES: Record<Lang, Intl.PluralRules> = {
   en: new Intl.PluralRules("en"),
   de: new Intl.PluralRules("de"),
 };
-
-/**
- * Picks the form that agrees with the count, so nothing reads "1 errors".
- * Expects keys named `<key>_one` and `<key>_other`.
- */
-export function plural(key: string, count: number, params?: Record<string, string | number>): string {
-  return pluralIn(current, key, count, params);
-}
-
-function pluralIn(
-  lang: Lang,
-  key: string,
-  count: number,
-  params?: Record<string, string | number>,
-): string {
-  const category = PLURAL_RULES[lang].select(count);
-  const dict = DICTS[lang];
-  const template =
-    dict[`${key}_${category}`] ??
-    dict[`${key}_other`] ??
-    DICTS.en[`${key}_${category}`] ??
-    DICTS.en[`${key}_other`] ??
-    key;
-  return fill(template, { n: count, ...params });
-}
-
-/** True when a key has plural forms rather than a single text. */
-export function hasPlural(key: string): boolean {
-  return hasPluralIn(current, key);
-}
-
-function hasPluralIn(lang: Lang, key: string): boolean {
-  return `${key}_other` in DICTS[lang] || `${key}_other` in DICTS.en;
-}
 
 export interface Translator {
   t(key: string, params?: Record<string, string | number>): string;
@@ -97,27 +46,23 @@ export interface Translator {
   hasPlural(key: string): boolean;
 }
 
-/** Text bound to one language, for files that are written out rather than shown. */
+interface Locale extends Translator {
+  lang: Lang;
+  has(key: string): boolean;
+  formatDate(value: string): string;
+}
+
+/** Text bound to one language, including for files that are written out. */
 export function translator(lang: Lang): Translator {
+  const dict = DICTS[lang];
   return {
-    t: (key, params) => lookup(lang, key, params),
-    plural: (key, count, params) => pluralIn(lang, key, count, params),
-    hasPlural: (key) => hasPluralIn(lang, key),
+    t: (key, params) => fill(dict[key] ?? DICTS.en[key] ?? key, params),
+    plural: (key, count, params) => {
+      const category = `${key}_${PLURAL_RULES[lang].select(count)}`;
+      const other = `${key}_other`;
+      return fill(dict[category] ?? dict[other] ?? DICTS.en[category] ?? DICTS.en[other] ?? key,
+        { n: count, ...params });
+    },
+    hasPlural: (key) => `${key}_other` in dict || `${key}_other` in DICTS.en,
   };
-}
-
-/** True when a key exists in either dictionary. */
-export function has(key: string): boolean {
-  return key in DICTS[current] || key in DICTS.en;
-}
-
-/** Formats a date or date-time value for display. */
-export function formatDate(value: string): string {
-  const parsed = new Date(value);
-  if (Number.isNaN(parsed.getTime())) return value;
-  return parsed.toLocaleDateString(current === "de" ? "de-DE" : "en-GB", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
 }

@@ -7,21 +7,10 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");
 const assets = join(dist, "assets");
 
-// Like the conformance corpus in core, this needs a build to look at and says
-// so rather than passing vacuously.
-const built = existsSync(assets);
-const describeBuilt = built ? describe : describe.skip;
-
-if (!built) {
-  console.warn("site/dist is absent — CSP checks skipped. Run `npm run build` at the root.");
-}
-
-describeBuilt("the shipped bundle under the production CSP", () => {
-  const bundles = built
-    ? readdirSync(assets)
-        .filter((name) => name.endsWith(".js"))
-        .map((name) => ({ name, code: readFileSync(join(assets, name), "utf8") }))
-    : [];
+describe("the shipped bundle under the production CSP", () => {
+  const bundles = readdirSync(assets)
+    .filter((name) => name.endsWith(".js"))
+    .map((name) => ({ name, code: readFileSync(join(assets, name), "utf8") }));
 
   it("has JavaScript to check", () => {
     expect(bundles.length).toBeGreaterThan(0);

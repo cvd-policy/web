@@ -4,7 +4,7 @@
   let {
     code,
     title = "",
-    copyable = true,
+    copyable = false,
   }: { code: string; title?: string; copyable?: boolean } = $props();
 </script>
 

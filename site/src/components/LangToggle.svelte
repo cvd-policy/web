@@ -1,18 +1,16 @@
 <script lang="ts">
-  import { i18n, LANGS, t } from "../lib/i18n.svelte.js";
-
-  const labels: Record<string, string> = { en: "EN", de: "DE" };
+  import { useLocale } from "../lib/i18n.svelte.js";
+  import { LANGS, routePath, type RouteId } from "../lib/routes.js";
+  let { route }: { route: RouteId } = $props();
+  const { lang, t } = useLocale();
+  const labels = { en: "English", de: "Deutsch" };
 </script>
 
-<div class="lang-toggle" role="group" aria-label={t("lang.switch")}>
-  {#each LANGS as lang (lang)}
-    <button
-      type="button"
-      aria-pressed={i18n.lang === lang}
-      onclick={() => i18n.set(lang)}
-      lang={lang}
-    >
-      {labels[lang] ?? lang.toUpperCase()}
-    </button>
+<nav class="lang-toggle" aria-label={t("lang.switch")}>
+  {#each LANGS as language}
+    <a href={routePath(route === "notFound" ? "home" : route, language)}
+       lang={language} hreflang={language} aria-label={labels[language]}
+       aria-current={lang === language ? "page" : undefined}
+       data-language>{language.toUpperCase()}</a>
   {/each}
-</div>
+</nav>

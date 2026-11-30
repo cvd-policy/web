@@ -5,7 +5,8 @@
 </script>
 
 <script lang="ts">
-  import { t } from "../lib/i18n.svelte.js";
+  import { useLocale } from "../lib/i18n.svelte.js";
+  const { t } = useLocale();
 
   /**
    * A question mark beside a field label, opening one short line saying what

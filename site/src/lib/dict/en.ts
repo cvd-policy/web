@@ -3,6 +3,7 @@ export const en = {
   "lang.switch": "Language",
 
   "nav.home": "Home",
+  "nav.guide": "Getting started",
   "nav.spec": "Specification",
   "nav.generate": "Generate",
   "nav.validate": "Validate",
@@ -27,13 +28,16 @@ export const en = {
   "common.hint_label": "What goes in this field",
   "common.hint_example": "Example:",
   "common.invalid_utf8": "The selected file is not valid UTF-8.",
-  "draft.historical_00": "historical draft-behring-cvd-policy-00",
-  "draft.local_01": "The locally supplied revision -01 is an unpublished manuscript; it has not been submitted or published",
+  "tool.noscript": "This tool needs JavaScript to process files in your browser. The guide and specification work without it.",
+  "tool.loading": "Loading the browser tool…",
+  "tool.load_error": "The tool could not load. Try reloading the page. The instructions above remain available.",
+  "tool.leave": "Switch language and discard this tool’s current inputs? Export or copy your work first if you want to keep it.",
+  "tool.generate_scope": "Enter the HTTPS locations you control and complete the guided editor, or paste valid V1 JSON. Review the results before downloading them. The generator does not publish files, verify ownership or grant permission to test.",
 
   "footer.funding":
     "This site is run by Skalvar Technologies UG (haftungsbeschränkt) in Wismar, Germany, which earns its money developing IT security software. The format, the library and this site work without our products and without us.",
   "footer.privacy":
-    "No tracking, no cookies, no analytics, no external fonts. Everything you type stays in your browser.",
+    "The browser tools do not send the policies you enter or import.",
   "footer.licence": "Specification and schema: CC0-1.0. Library and site: Apache-2.0.",
 
   "home.title": "State how you handle vulnerability reports.",
@@ -57,8 +61,6 @@ export const en = {
   "home.not_2": "Not proof of regulatory conformity, including under the CRA.",
   "home.not_3": "Not legal authorization or proof of ownership. It records a publisher statement, nothing more.",
   "home.not_4": "Not a rating. No score, no maturity level, no comparison.",
-  "home.v1_notice_intro": "Experimental V1 implementation; historical public draft:",
-  "home.v1_notice_change": "The proposed field and media type may change.",
 
   "spec.title": "Specification",
   "spec.lead": "Version 1 candidate, the format implemented by the current generator and validator. Licensed CC0-1.0.",
@@ -66,8 +68,6 @@ export const en = {
   "spec.package_versions_note":
     "Package versions are not format versions. @cvd-policy/core 0.6.0 implements the experimental format V1; cvd_policy inside a document selects the document rules.",
   "spec.schema": "JSON Schema",
-  "spec.v1_notice_intro": "This is the experimental V1 implementation profile. Historical public draft:",
-  "spec.v1_notice_change": "This page is not the full normative draft. The local revision -01 is not an RFC or IETF consensus and may change.",
   "spec.translation_notice": "The English specification is normative. The German translation is informative.",
   "spec.legacy_title": "Legacy 0.x",
   "spec.legacy_body": "Existing 0.1 and 0.2 documents keep their frozen specifications and schemas. The report-0.1 profile is also legacy and is not a V1 report transport.",
@@ -274,8 +274,6 @@ export const en = {
   "generate.unsaved_warning": "Your entries are not stored anywhere. Leaving this page discards them.",
   "generate.v1_title": "Generate a V1 CVD Policy",
   "generate.v1_lead": "Build every V1 field in the guided editor, or work directly with JSON, then prepare files for the exact locations you control.",
-  "generate.v1_notice_intro": "Experimental implementation; historical public draft:",
-  "generate.v1_notice_change": "The proposed field name and media type may change.",
   "generate.policy_uri": "Policy URI",
   "generate.policy_uri_help": "Required, explicit HTTPS URI. There is no standardized default JSON path.",
   "generate.security_txt_uri": "security.txt URI",
@@ -438,8 +436,7 @@ export const en = {
   "validate.url_body":
     "A browser cannot fetch another domain's file without that domain allowing it, and routing the request through a server here would mean a server that sees which policies you check. It would also be a backend, which this site does not have. Use the command below instead.",
   "validate.v1_title": "Validate a CVD Policy",
-  "validate.v1_lead": "Paste or upload JSON. Validation runs locally in your browser.",
-  "validate.v1_notice": "V1 is experimental; historical public draft:",
+  "validate.v1_lead": "Paste JSON or open a local file. The validator checks format and semantics in your browser without uploading the file.",
   "validate.legacy_title": "Legacy 0.x validation",
   "validate.legacy_body": "Opt in only for existing 0.1/0.2 documents.",
   "validate.policy_json": "Policy JSON",
@@ -691,8 +688,6 @@ export const en = {
     "Merging a clear-signed file throws instead of silently breaking its signature. Create the unsigned result separately and sign it again.",
   "tools.third_party": "Third-party implementations",
   "tools.third_party_empty": "This list is open. Pull requests welcome.",
-  "tools.v1_notice_intro": "Experimental implementation; historical public draft:",
-  "tools.v1_notice_release": "Pin the exact version: the experimental V1 API may change between releases.",
 
   "faq.title": "Questions",
   "faq.q_prohibit": "What if I want to rule out testing?",
@@ -725,13 +720,13 @@ export const en = {
     "Those solve a different problem well: running a programme, paying researchers, handling reports in volume. They assume you want a programme. Most organisations do not, and have nothing machine-readable to say instead. This format is the smaller layer underneath: a statement published at the URI you choose, readable without an account.",
   "faq.q_official": "Is this official or standardised?",
   "faq.a_official":
-    "No. V1 follows the locally supplied, unpublished manuscript revision -01, which has not been submitted. The proposed security.txt field and media type are not registered and may change; 0.1 and 0.2 remain published legacy formats.",
+    "No. Revision draft-behring-cvd-policy-01 is a public Internet-Draft, not an RFC or IETF consensus. The proposed security.txt field and media type may change.",
   "faq.q_without": "Can I use this without you?",
   "faq.a_without":
     "Yes, and that is the point. The specification and schema are CC0: copy them, host them, change them. The library and this site are Apache-2.0. Every generated document works without a provider and may be published at any explicit HTTPS URI you control. Nothing here reports back to us.",
   "faq.q_data": "What happens to the data I type in?",
   "faq.a_data":
-    "It stays in the current page. The V1 generator does not persist your policy, so reloading or leaving the page discards it. There is no server to send anything to.",
+    "Inputs and imports stay in the current browser tab. The tools do not send them or save a persistent copy. Download or copy your work before leaving. The language is selected by the page URL.",
 
   "imprint.title": "Legal notice and privacy",
   "imprint.tmg": "Details pursuant to § 5 TMG",
@@ -749,10 +744,10 @@ export const en = {
   "imprint.contact_note": "Given as plain text on purpose. There is no contact form on this site.",
   "imprint.privacy_title": "Privacy",
   "imprint.privacy_body":
-    "This site sets no cookies, loads no external resources and runs no analytics. Files entered into the generator, validator or explainer are processed in your browser and are not transmitted. The V1 generator does not persist policy data; only the chosen language is kept in local storage and can be cleared in the browser.",
+    "The website code includes no analytics, external fonts or tracking scripts. The generator, validator and explainer process your inputs and files in your browser without transmitting them. The tools do not store a persistent copy or save a language preference.",
   "imprint.hosting_title": "Hosting",
   "imprint.hosting_body":
-    "Static hosting in the EU. Server log files may record the usual request data for the purpose of operating and securing the site.",
+    "The website is served through Netlify. The hosting provider may process request data to provide and secure the site, and may add its own badge to the page. The badge is not part of the browser tools.",
   "imprint.funding_title": "Funding",
   "imprint.licence_title": "Licences",
 } as const;

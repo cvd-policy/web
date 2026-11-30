@@ -46,3 +46,9 @@
 
 /robots.txt
   Cache-Control: public, max-age=3600
+
+/404.html
+  X-Robots-Tag: noindex
+
+/de/404.html
+  X-Robots-Tag: noindex

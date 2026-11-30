@@ -1,8 +1,9 @@
 <script lang="ts">
   import { answersFromSecurityTxt, isSignedSecurityTxt } from "@cvd-policy/core";
   import FileDrop from "./FileDrop.svelte";
-  import { t } from "../lib/i18n.svelte.js";
+  import { useLocale } from "../lib/i18n.svelte.js";
   import { wizard } from "../lib/wizard.svelte.js";
+  const { t } = useLocale();
 
   /** Which fields the last import used. Empty after a reload, which is fine. */
   let applied = $state<string[]>([]);

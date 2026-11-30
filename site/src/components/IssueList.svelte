@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { ValidationIssue } from "@cvd-policy/core";
-  import { has, t } from "../lib/i18n.svelte.js";
+  import { useLocale } from "../lib/i18n.svelte.js";
+  const { has, t } = useLocale();
 
   let {
     issues,

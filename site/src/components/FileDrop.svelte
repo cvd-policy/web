@@ -1,6 +1,7 @@
 <script lang="ts">
   import { readFile } from "../lib/download.js";
-  import { t } from "../lib/i18n.svelte.js";
+  import { useLocale } from "../lib/i18n.svelte.js";
+  const { t } = useLocale();
 
   let {
     onload,

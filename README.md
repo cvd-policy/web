@@ -44,14 +44,16 @@ security.txt evidence and CSAF declarations, with no network access of its own.
 npm install
 npm test              # library, command line tool and site
 npm run site:dev      # http://localhost:5173
-npm run site:build    # static output in site/dist
+npm run build         # build Core first, then static site in site/dist
+npm run preview -w site
 ```
 
-The build writes one HTML file per route, each with its own title, description
-and canonical URL, plus a `404.html`. Without that every address served the same
-head, which tells a crawler that every page is a copy of the start page. Adding
-a route to `ROUTES` is enough: the sitemap and the prerendered pages both read
-from there.
+The site prerenders Svelte HTML using Vite. Nine English routes and their German
+counterparts have individual metadata; each language also has a 404 page.
+Generator, Validator and Explain mount interactive code in the browser.
+The route manifest drives page paths and the sitemap, but adding a route also
+requires its page and navigation integration. See [site SEO and operations](docs/site-seo.md)
+for the route matrix, local checks, deployment caveats and post-deploy work.
 
 ## Working with the specification
 

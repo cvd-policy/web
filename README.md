@@ -2,10 +2,11 @@
 
 An open format for publishing a machine-readable statement about reportable
 assets, testing rules, reporting preferences and disclosure coordination. It
-does not prove ownership or grant legal authorization. Version 1 is an experimental
-implementation of
-`draft-behring-cvd-policy-01` (local, unpublished revision; see the vendored
-[V1 specification](site/vendor/spec/v1/SPEC.md)).
+does not prove ownership or grant legal authorization. Version 1 is experimental.
+[`draft-behring-cvd-policy-01`](https://datatracker.ietf.org/doc/draft-behring-cvd-policy/01/)
+is a public Internet-Draft dated 30 November 2026, not an RFC. The vendored
+[V1 candidate](site/vendor/spec/v1/SPEC.md) is a dated implementation reference,
+not a copy of the published draft.
 Its proposed `CVD-Policy` field and `application/cvd-policy+json` media type may
 change before standardization.
 
@@ -41,7 +42,7 @@ security.txt evidence and CSAF declarations, with no network access of its own.
 ## Getting started
 
 ```bash
-npm install
+npm ci
 npm test              # library, command line tool and site
 npm run site:dev      # http://localhost:5173
 npm run build         # build Core first, then static site in site/dist
@@ -70,11 +71,15 @@ for. The report profile `report-0.1` is embedded the same way.
 
 ```bash
 git clone https://github.com/cvd-policy/spec ../cvd-policy-spec
-CVD_SPEC_DIR="$(realpath ../cvd-policy-spec)" npm run sync:spec
-CVD_SPEC_DIR="$(realpath ../cvd-policy-spec)" npm run sync:spec:check
+git -C ../cvd-policy-spec switch --detach 955f01c67391c832c970661329c7da5fdbf011af
+export CVD_SPEC_DIR="$(realpath ../cvd-policy-spec)"
+npm run sync:spec:check
 ```
 
-Set `CVD_SPEC_DIR` if the specification sits elsewhere. `site/vendor/spec/v1/`
+Set `CVD_SPEC_DIR` if the specification sits elsewhere. An intentional spec
+update is a separate change: `npm run sync:spec` writes both site and Core
+artifacts. Do not use it against an arbitrary newer spec checkout.
+`site/vendor/spec/v1/`
 contains the V1 documents and examples rendered by the site;
 `site/vendor/spec/` retains the legacy material. The isolated Core V1 schema and
 corpus are separately vendored under `packages/core/vendor/spec-v1/` with the
@@ -92,14 +97,10 @@ precedence. RFC 3986 absolute-URI syntax excludes a literal fragment. The AJV
 URI-format check has an empty-path limitation, handled separately by the CSAF
 assessment; see the vendored [V1 specification](site/vendor/spec/v1/SPEC.md).
 
-Local verification used `CVD_SPEC_DIR=/home/undef/Projects/skalvar/cvd/cvd_policy/spec` explicitly for synchronization, tests and build; sync reported up to date, not skipped. The
-Web tests passed (268 Core, 22 CLI and 49 site tests), as did the site
-dictionary/Svelte/type checks and production build. Browser review covered the
-four capability states, invalid Core input, contact-channel editing and blocked
-exports, plus JSON/HTML/ZIP downloads. Browser resources stayed on `127.0.0.1`;
-no specification or extension fetch was observed. The Spec gates, including
-five examples and 85 requirements, also passed. These are local verification
-results, not a release or independent interoperability claim.
+Run `npm test` with the pinned `CVD_SPEC_DIR`. The website tests build and
+check the shipped HTML, HTTP routes and CSP; see the
+[site verification steps](docs/site-seo.md#checks-before-release).
+These checks are not an independent interoperability assessment.
 
 ## V1 library flow
 
@@ -176,10 +177,11 @@ API; deciding where and whether to send a report remains a human action.
 
 These take precedence over any feature decision.
 
-1. **Everything runs in the browser.** No backend, no API, no database. A policy
-   entered into the site never leaves the device.
-2. **No tracking.** No analytics, no cookies, no external fonts, no CDN scripts,
-   and therefore no consent banner.
+1. **The tools run in the browser.** No application backend, API or database.
+   A policy entered into the site never leaves the device.
+2. **No tracking in site code.** No analytics, cookie writes or external fonts.
+   The [hosting handoff](docs/site-seo.md#after-deployment-operator-checklist)
+   covers the separately injected Netlify badge.
 3. **No lead capture.** No forms, no email prompts. Contact details are plain
    text.
 4. **The format works without the operator.** Every output the site produces can
@@ -197,11 +199,10 @@ These take precedence over any feature decision.
 ## Status
 
 Format versions 0.1 and 0.2 remain published and valid for legacy documents.
-Version 1 is the current experimental generator and discovery implementation of
-`draft-behring-cvd-policy-01` (local and unpublished; see
-[the vendored V1 specification](site/vendor/spec/v1/SPEC.md)), including a
-separate assessment of declared CSAF report capability. This revision has not
-been submitted to the IETF; package `0.6.0` implements it as it stands.
+Version 1 is the current experimental format in the generator and discovery
+implementation, including a separate assessment of declared CSAF report
+capability. See the [published Internet-Draft](https://datatracker.ietf.org/doc/draft-behring-cvd-policy/)
+and the [dated implementation reference](https://cvd-policy.eu/spec/).
 
 Packages are versioned independently of the format. They tracked it up to
 `0.2.0`, and no longer do: `@cvd-policy/core` and `@cvd-policy/cli` are at

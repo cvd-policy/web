@@ -77,6 +77,12 @@ also applies. Save work before switching. Browser tools process their input
 locally; this is not a claim that the hosting provider receives no ordinary
 HTTP request data.
 
+JSON, HTML and ZIP export contents are unchanged by this rollout. In
+particular, the existing generated HTML footer retains a historical sentence
+about the then-unpublished draft. Use the specification page or IETF
+Datatracker for current status. Revising the exported text is separate from
+this website change.
+
 Deploy previews and branch deploys use `SITE_NOINDEX=1 npm run build` in
 [`netlify.toml`](../netlify.toml). This emits both a robots noindex meta tag
 and a site-wide `X-Robots-Tag: noindex` header while retaining **production**

@@ -1,7 +1,8 @@
 <script lang="ts">
   import { explain } from "@cvd-policy/core";
   import type { CvdPolicyDocument, ExplainItem } from "@cvd-policy/core";
-  import { formatDate, hasPlural, plural, t } from "../lib/i18n.svelte.js";
+  import { useLocale } from "../lib/i18n.svelte.js";
+  const { formatDate, hasPlural, plural, t } = useLocale();
 
   let { doc }: { doc: CvdPolicyDocument } = $props();
 

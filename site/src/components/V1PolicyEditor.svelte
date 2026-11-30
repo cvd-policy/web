@@ -8,7 +8,7 @@
     WebReportingScope,
   } from "@cvd-policy/core/v1";
   import { CSAF_EXTENSION_ID, CSAF_SPECIFICATION, parseJsonText } from "@cvd-policy/core/v1";
-  import { t } from "../lib/i18n.svelte.js";
+  import { useLocale } from "../lib/i18n.svelte.js";
   import {
     createCsafDeclaration,
     csafChannelsFromDeclaration,
@@ -21,6 +21,7 @@
     positiveNumber,
     splitLines,
   } from "../lib/v1Editor.js";
+  const { t } = useLocale();
 
   let {
     policy = $bindable(),

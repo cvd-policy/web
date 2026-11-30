@@ -4,6 +4,7 @@ export const de: Dict = {
   "lang.switch": "Sprache",
 
   "nav.home": "Start",
+  "nav.guide": "Einstieg",
   "nav.spec": "Spezifikation",
   "nav.generate": "Erzeugen",
   "nav.validate": "Prüfen",
@@ -28,13 +29,17 @@ export const de: Dict = {
   "common.hint_label": "Was in dieses Feld gehört",
   "common.hint_example": "Beispiel:",
   "common.invalid_utf8": "Die ausgewählte Datei ist kein gültiges UTF-8.",
-  "draft.historical_00": "historische Revision draft-behring-cvd-policy-00",
-  "draft.local_01": "Die lokal mitgelieferte Revision -01 ist ein unveröffentlichtes Manuskript und wurde nicht eingereicht oder veröffentlicht",
+  "tool.noscript": "Dieses Werkzeug benötigt JavaScript, um Dateien in Ihrem Browser zu verarbeiten. Anleitung und Spezifikation sind auch ohne JavaScript lesbar.",
+  "tool.help_title": "Hinweise zum Werkzeug",
+  "tool.loading": "Das Werkzeug wird geladen …",
+  "tool.load_error": "Das Werkzeug konnte nicht geladen werden. Laden Sie die Seite erneut. Die Anleitung oben bleibt verfügbar.",
+  "tool.leave": "Sprache wechseln und die aktuellen Eingaben verwerfen? Exportieren oder kopieren Sie Ihre Arbeit vorher, wenn Sie sie behalten möchten.",
+  "tool.generate_scope": "Geben Sie die HTTPS-Adressen an, die Sie selbst kontrollieren. Prüfen Sie die Ergebnisse vor dem Download. Der Generator veröffentlicht keine Dateien, prüft kein Eigentum und erteilt keine Testerlaubnis.",
 
   "footer.funding":
     "Diese Seite betreibt die Skalvar Technologies UG (haftungsbeschränkt) aus Wismar. Wir entwickeln Software für IT-Sicherheit und verdienen damit unser Geld. Format, Bibliothek und Seite lassen sich ohne unsere Produkte und ohne uns verwenden.",
   "footer.privacy":
-    "Kein Tracking, keine Cookies, keine Analyse, keine externen Schriften. Was Sie eingeben, bleibt in Ihrem Browser.",
+    "Die Browserwerkzeuge übertragen keine Policies, die Sie eingeben oder importieren.",
   "footer.licence":
     "Spezifikation und Schema: CC0-1.0. Bibliothek und Seite: Apache-2.0.",
 
@@ -67,8 +72,6 @@ export const de: Dict = {
     "Keine rechtliche Erlaubnis und kein Eigentumsnachweis. Festgehalten wird eine Erklärung des Herausgebers, mehr nicht.",
   "home.not_4":
     "Keine Bewertung: keine Punktzahl, kein Reifegrad, kein Vergleich.",
-  "home.v1_notice_intro": "Experimentelle V1-Implementierung; historische öffentliche Draftrevision:",
-  "home.v1_notice_change": "Das vorgeschlagene Feld und der Medientyp können sich ändern.",
 
   "spec.title": "Spezifikation",
   "spec.lead":
@@ -77,8 +80,6 @@ export const de: Dict = {
   "spec.package_versions_note":
     "Paketversionen sind keine Formatversionen. @cvd-policy/core 0.6.0 setzt das experimentelle Format V1 um; cvd_policy im Dokument wählt die Dokumentregeln.",
   "spec.schema": "JSON Schema",
-  "spec.v1_notice_intro": "Dies ist das experimentelle V1-Implementierungsprofil. Historische öffentliche Draftrevision:",
-  "spec.v1_notice_change": "Diese Seite ist nicht der vollständige normative Draft. Die lokale Revision -01 ist weder RFC noch IETF-Konsens und kann sich ändern.",
   "spec.translation_notice": "Die englische Spezifikation ist normativ. Diese deutsche Übersetzung ist informativ.",
   "spec.legacy_title": "Legacy 0.x",
   "spec.legacy_body": "Bestehende Dokumente der Versionen 0.1 und 0.2 behalten ihre eingefrorenen Spezifikationen und Schemas. Auch das Profil report-0.1 ist Legacy und kein V1-Meldetransport.",
@@ -293,9 +294,8 @@ export const de: Dict = {
   "generate.unsaved_warning":
     "Ihre Eingaben werden nirgends gespeichert. Verlassen Sie die Seite, sind sie verloren.",
   "generate.v1_title": "V1-CVD-Policy erzeugen",
-  "generate.v1_lead": "Erfassen Sie alle V1-Felder im geführten Editor oder bearbeiten Sie direkt das JSON. Anschließend bereiten Sie die Dateien für die von Ihnen kontrollierten Zielorte vor.",
-  "generate.v1_notice_intro": "Experimentelle Implementierung; historische öffentliche Draftrevision:",
-  "generate.v1_notice_change": "Der vorgeschlagene Feldname und der Medientyp können sich ändern.",
+  "generate.v1_lead": "Erstellen Sie eine Policy im geführten Editor oder bearbeiten Sie das JSON direkt.",
+  "generate.publication_urls": "Adressen für die Veröffentlichung",
   "generate.policy_uri": "Policy-URI",
   "generate.policy_uri_help": "Erforderliche, ausdrücklich angegebene HTTPS-URI. Es gibt keinen standardisierten Standardpfad für die JSON-Datei.",
   "generate.security_txt_uri": "security.txt-URI",
@@ -460,8 +460,7 @@ export const de: Dict = {
   "validate.url_body":
     "Ein Browser darf die Datei einer fremden Domain nur abrufen, wenn diese es erlaubt. Der Umweg über einen eigenen Server hätte einen Preis: Er würde mitlesen, welche Policies Sie prüfen. Und er wäre ein Backend, das es hier nicht gibt. Nehmen Sie deshalb den Befehl unten.",
   "validate.v1_title": "CVD-Policy prüfen",
-  "validate.v1_lead": "Fügen Sie JSON ein oder laden Sie es hoch. Die Prüfung läuft lokal in Ihrem Browser.",
-  "validate.v1_notice": "V1 ist experimentell; historische öffentliche Draftrevision:",
+  "validate.v1_lead": "Fügen Sie JSON ein oder öffnen Sie eine Datei. Die Prüfung läuft lokal in Ihrem Browser.",
   "validate.legacy_title": "Prüfung bisheriger 0.x-Versionen",
   "validate.legacy_body": "Nur für bestehende Dokumente der Versionen 0.1 und 0.2 einschalten.",
   "validate.policy_json": "Policy-JSON",
@@ -772,8 +771,6 @@ export const de: Dict = {
   "tools.third_party": "Implementierungen Dritter",
   "tools.third_party_empty":
     "Diese Liste ist offen. Pull Requests sind willkommen.",
-  "tools.v1_notice_intro": "Experimentelle Implementierung; historische öffentliche Draftrevision:",
-  "tools.v1_notice_release": "Pinnen Sie die genaue Version: Die experimentelle V1-API kann sich zwischen Releases ändern.",
 
   "faq.title": "Fragen",
   "faq.q_prohibit": "Was, wenn ich Tests verbieten will?",
@@ -807,13 +804,13 @@ export const de: Dict = {
     "Die lösen eine andere Aufgabe, und zwar gut: ein Programm betreiben, Forschende bezahlen, viele Meldungen sichten. Sie setzen voraus, dass Sie ein solches Programm überhaupt wollen. Die meisten Organisationen wollen das nicht und haben deshalb bislang gar nichts Maschinenlesbares anzubieten. Dieses Format setzt eine Ebene darunter an: eine Erklärung an der von Ihnen gewählten URI, ohne Konto lesbar.",
   "faq.q_official": "Ist das offiziell oder standardisiert?",
   "faq.a_official":
-    "Nein. V1 basiert auf der lokal mitgelieferten, unveröffentlichten Manuskriptrevision -01, die nicht eingereicht wurde. Das vorgeschlagene security.txt-Feld und der Medientyp sind nicht registriert und können sich ändern; 0.1 und 0.2 bleiben veröffentlichte Legacy-Formate.",
+    "Nein. Die Revision draft-behring-cvd-policy-01 ist ein öffentlicher Internet-Draft, kein RFC und kein IETF-Konsens. Das vorgeschlagene security.txt-Feld und der Medientyp können sich ändern.",
   "faq.q_without": "Kann ich das ohne euch nutzen?",
   "faq.a_without":
     "Ja, darum geht es. Spezifikation und Schema stehen unter CC0: kopieren, selbst hosten, verändern. Bibliothek und Seite stehen unter Apache-2.0. Jedes erzeugte Dokument kommt ohne Anbieter aus und darf an jeder ausdrücklich gewählten HTTPS-URI veröffentlicht werden, die Sie kontrollieren. Einen Rückkanal zu uns gibt es nicht.",
   "faq.q_data": "Was passiert mit den Daten, die ich eingebe?",
   "faq.a_data":
-    "Sie bleiben auf der aktuellen Seite. Der V1-Generator speichert die Policy nicht; beim Neuladen oder Verlassen der Seite geht sie verloren. Es gibt keinen Server, an den etwas gesendet wird.",
+    "Eingaben und Importe bleiben im aktuellen Browser-Tab. Die Werkzeuge übertragen sie nicht und speichern keine dauerhafte Kopie. Laden Sie Ihre Arbeit vor dem Verlassen herunter oder kopieren Sie sie. Die Adresse der Seite bestimmt die Sprache.",
 
   "imprint.title": "Impressum und Datenschutz",
   "imprint.tmg": "Angaben gemäß § 5 TMG",
@@ -833,10 +830,10 @@ export const de: Dict = {
     "Bewusst als reiner Text. Diese Seite hat kein Kontaktformular.",
   "imprint.privacy_title": "Datenschutz",
   "imprint.privacy_body":
-    "Diese Seite setzt keine Cookies, lädt keine externen Ressourcen und wertet nichts aus. Was Sie in Generator, Prüfung oder Erklärung eingeben, verarbeitet allein Ihr Browser; übertragen wird nichts. Der V1-Generator speichert keine Policy-Daten; nur die gewählte Sprache liegt im Local Storage und lässt sich im Browser löschen.",
+    "Der Website-Code enthält keine Analysewerkzeuge, externen Schriften oder Tracking-Skripte. Der Generator, der Validator und das Erklärwerkzeug verarbeiten Ihre Eingaben und Dateien im Browser, ohne sie zu übertragen. Die Werkzeuge speichern keine dauerhafte Kopie und keine Spracheinstellung.",
   "imprint.hosting_title": "Hosting",
   "imprint.hosting_body":
-    "Statisches Hosting in der EU. In den Server-Logs können die üblichen Zugriffsdaten anfallen; sie dienen dem Betrieb und der Absicherung der Seite.",
+    "Die Website wird über Netlify bereitgestellt. Der Hostinganbieter kann Zugriffsdaten zum Betrieb und zur Absicherung der Website verarbeiten und sein eigenes Abzeichen einblenden. Dieses Abzeichen ist nicht Teil der Browserwerkzeuge.",
   "imprint.funding_title": "Finanzierung",
   "imprint.licence_title": "Lizenzen",
 };

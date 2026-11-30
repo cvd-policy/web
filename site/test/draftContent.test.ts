@@ -10,16 +10,26 @@ const web = join(site, "..");
 const read = (...parts: string[]) => readFileSync(join(site, ...parts), "utf8");
 
 describe("Draft 01 website content", () => {
-  it("renders the V1 candidate as the primary specification", () => {
-    expect(read("src", "routes", "Spec.svelte")).toContain("vendor/spec/v1/SPEC.md");
-    expect(read("vendor", "spec", "v1", "SPEC.md")).toContain("Format version:** `1`");
-    expect(read("vendor", "spec", "v1", "SPEC.de.md")).toContain("Formatversion:** `1`");
-    for (const route of ["Home.svelte", "Spec.svelte", "Generate.svelte", "Validate.svelte", "Tools.svelte"]) {
-      const source = read("src", "routes", route);
-      expect(source).toContain("draft-behring-cvd-policy-00");
-      expect(source).toContain("draft.local_01");
-      expect(source).not.toMatch(/href=["'][^"']*draft-behring-cvd-policy-01/);
+  it.each(["", "de/"])("publishes the correct draft status in /%s", (prefix) => {
+    for (const route of ["", "spec/", "generate/", "validate/", "tools/", "faq/"]) {
+      const html = read("dist", prefix, route, "index.html");
+      expect(html).toContain('href="https://datatracker.ietf.org/doc/draft-behring-cvd-policy/01/"');
+      expect(html).toContain('datetime="2026-11-30"');
+      expect(html).not.toMatch(/unpublished manuscript|unveröffentlichtes Manuskript|nicht eingereicht/);
     }
+    const spec = read("dist", prefix, "spec", "index.html");
+    expect(spec).toContain('href="https://www.ietf.org/archive/id/draft-behring-cvd-policy-01.xml"');
+    expect(spec).toContain('datetime="2026-09-01"');
+    expect(spec).toMatch(/not a copy of the published Internet-Draft|keine Abschrift des veröffentlichten Drafts/);
+    expect(spec).toMatch(/possible initial Internet-Draft|möglichen ersten Internet-Draft/);
+    expect(spec).toContain(prefix
+      ? '<strong>Maßgebliche Fassung:</strong> <a href="/spec/">English</a>'
+      : '<strong>Translation:</strong> <a href="/de/spec/">Deutsch (informative)</a>');
+    expect(spec).not.toMatch(/href="(?:\.\/)?SPEC(?:\.de)?\.md"/);
+    expect(spec).toContain('id="section-5-1"');
+    expect(spec).toContain('href="#section-5"');
+    expect(spec).toContain('id="csaf-vulnerability-report"');
+    expect(spec).toContain("<code>https://github.com/cvd-policy/spec/extensions/csaf-vulnerability-report-v1</code>");
   });
 
   it("keeps V1 and legacy examples visibly separate", () => {
@@ -37,9 +47,9 @@ describe("Draft 01 website content", () => {
   it("labels the package-root explainer as Legacy 0.x", () => {
     const route = read("src", "routes", "Explain.svelte");
     expect(route).toContain('from "@cvd-policy/core"');
-    expect(route).toContain('t("explain.legacy_notice")');
-    expect(route).not.toContain('router.navigate("/validate")');
-    expect(read("src", "lib", "dict", "en.ts")).toContain('"nav.explain": "Legacy explainer"');
+    const html = read("dist", "explain", "index.html");
+    expect(html).toContain("This explainer does not support V1");
+    expect(html).toContain('href="/validate/"');
   });
 
   it("keeps generated public resources synchronized without stale files", () => {

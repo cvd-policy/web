@@ -13,7 +13,8 @@
 </script>
 
 <script lang="ts">
-  import { i18n, t } from "../lib/i18n.svelte.js";
+  import { useLocale } from "../lib/i18n.svelte.js";
+  const { lang, t } = useLocale();
 
   // Optional in the document, so optional here: binding to a field that may be
   // absent is the normal case, not something the caller has to guard.
@@ -40,7 +41,7 @@
    */
   function nameOf(code: string): string {
     try {
-      return new Intl.DisplayNames([i18n.lang], { type: "language" }).of(code) ?? code;
+      return new Intl.DisplayNames([lang], { type: "language" }).of(code) ?? code;
     } catch {
       return code;
     }

@@ -1,58 +1,52 @@
 <script lang="ts">
   import CodeBlock from "../components/CodeBlock.svelte";
-  import { t } from "../lib/i18n.svelte.js";
-  const json = JSON.stringify({
-    cvd_policy: 1,
-    last_updated: "2026-09-03T00:00:00Z",
-    expires: "2027-03-03T00:00:00Z",
-    organization: { name: "Example Organization" },
-    contact: { channels: ["mailto:security@example.com"] },
-    research: { posture: "report_only" },
-    reporting_scope: { web: [{ id: "main", state: "in", host: "example.com", schemes: ["https"], path_prefix: "/", include_subdomains: false }] },
-    reporting: { requested_fields: ["affected_asset", "description"], proof_of_exploitation: "not_requested" },
-  }, null, 2);
+  import ProjectStatus from "../components/ProjectStatus.svelte";
+  import { useLocale } from "../lib/i18n.svelte.js";
+  import { routePath } from "../lib/routes.js";
+  import example from "../../vendor/spec/v1/examples/minimal-report-only.json";
+  const { lang } = useLocale();
+  const json = JSON.stringify(example, null, 2);
 </script>
 
-<div class="stack">
-  <section class="prose">
-    <h1>{t("home.title")}</h1>
-    <p class="lead">{t("home.lead")}</p>
-    <p class="notice">{t("home.v1_notice_intro")} <a href="https://datatracker.ietf.org/doc/html/draft-behring-cvd-policy-00">{t("draft.historical_00")}</a>. {t("draft.local_01")}. {t("home.v1_notice_change")}</p>
+<section class="hero stack">
+    {#if lang === 'de'}
+      <h1>CVD Policy: maschinenlesbare Regeln für CVD</h1>
+      <p class="prose">Beschreiben Sie, welche Schwachstellenmeldungen Ihre Organisation entgegennimmt, wie man sie einreicht und welche Regeln für Tests gelten.</p>
+    {:else}
+      <h1>CVD Policy: machine-readable vulnerability disclosure policies</h1>
+      <p class="prose">Describe which vulnerability reports your organization accepts, how to submit them and what rules apply to testing.</p>
+    {/if}
     <div class="row actions-primary">
-      <a class="btn btn-primary" href="/generate">{t("home.cta_generate")}</a>
-      <a class="btn" href="/validate">{t("home.cta_validate")}</a>
-      <a class="btn" href="/spec">{t("home.cta_spec")}</a>
+      <a class="btn btn-primary" href={routePath('generate', lang)}>{lang === 'de' ? 'Policy erstellen' : 'Create a policy'}</a>
+      <a href={routePath('validate', lang)}>{lang === 'de' ? 'Policy prüfen' : 'Validate a policy'}</a>
+      <a href={routePath('spec', lang)}>{lang === 'de' ? 'Spezifikation' : 'Specification'}</a>
     </div>
+    <ProjectStatus />
+</section>
+<div class="stack prose">
+  <section>
+    <h2>{lang === 'de' ? 'Was ist CVD?' : 'What is CVD?'}</h2>
+    {#if lang === 'de'}
+      <p>Coordinated Vulnerability Disclosure (CVD) ist die koordinierte Meldung und Behebung von Schwachstellen zwischen meldenden Personen und verantwortlichen Organisationen. Eine Policy beschreibt, welche Meldungen willkommen sind und welche Regeln für Tests gelten.</p>
+      <p>Das JSON-Format ergänzt menschenlesbare Richtlinien und <code>security.txt</code>. Über <code>security.txt</code> werden Kontakt und Policy auffindbar. Die Policy beschreibt den Meldeumfang, die Testregeln und die Meldepräferenzen. Das Format richtet sich an Betreiber, Sicherheitsforschende und Entwickler von Werkzeugen.</p>
+      <p>Eine Policy belegt weder Eigentum noch eine rechtliche Erlaubnis oder einen Safe Harbor. Meldeumfang ist keine Testerlaubnis.</p>
+    {:else}
+      <p>Coordinated Vulnerability Disclosure (CVD) is the coordinated reporting and remediation of vulnerabilities between reporters and responsible organizations. A policy describes which reports are welcome and what testing rules apply.</p>
+      <p>The JSON format complements human-readable policies and <code>security.txt</code>: the latter makes contact and policy information discoverable, while this format structures scope, testing rules and reporting preferences. It is for operators, security researchers and tool developers.</p>
+      <p>A policy proves neither ownership nor legal authorization or safe harbor. Reporting scope is not permission to test.</p>
+    {/if}
   </section>
-
-  <section class="split split-example-first">
-    <div class="prose">
-      <h2>{t("home.what_title")}</h2>
-      <p>{t("home.what_body")}</p>
-
-      <h2>{t("home.steps_title")}</h2>
-      <ol>
-        <li>{t("home.step_1")}</li>
-        <li>{t("home.step_2")}</li>
-        <li>{t("home.step_3")}</li>
-      </ol>
-
-      <h2>{t("home.privacy_title")}</h2>
-      <p>{t("home.privacy_body")}</p>
-
-      <h2>{t("home.not_title")}</h2>
-      <ul>
-        <li>{t("home.not_1")}</li>
-        <li>{t("home.not_2")}</li>
-        <li>{t("home.not_3")}</li>
-        <li>{t("home.not_4")}</li>
-      </ul>
-    </div>
-
-    <div class="stack">
-      <h2>{t("home.example_title")}</h2>
-      <p class="mute small">{t("home.example_caption")}</p>
-      <CodeBlock code={json} title="cvd-policy.json" />
-    </div>
+  <section>
+    <h2>{lang === 'de' ? 'Ihr nächster Schritt' : 'Choose your path'}</h2>
+    <ul>
+      <li><a href={routePath('guide', lang)}>{lang === 'de' ? 'Verstehen: Einstieg und Veröffentlichung' : 'Understand: getting started and publication'}</a></li>
+      <li><a href={routePath('generate', lang)}>{lang === 'de' ? 'Erstellen' : 'Create'}</a> · <a href={routePath('validate', lang)}>{lang === 'de' ? 'Prüfen' : 'Check'}</a></li>
+      <li><a href={routePath('tools', lang)}>{lang === 'de' ? 'Implementieren: Bibliotheken und Werkzeuge' : 'Implement: libraries and tools'}</a></li>
+    </ul>
+  </section>
+  <section>
+    <h2>{lang === 'de' ? 'Ein Beispiel' : 'An example'}</h2>
+    <p>{lang === 'de' ? 'Diese vollständige Beispiel-Policy nimmt Meldungen entgegen, erlaubt aber keine aktiven Tests.' : 'This complete example accepts reports but does not permit active testing.'} <a href="/examples/v1/minimal-report-only.json" download>{lang === 'de' ? 'JSON herunterladen' : 'Download JSON'}</a></p>
+    <CodeBlock code={json} title="cvd-policy.json" copyable={false} />
   </section>
 </div>

@@ -1,0 +1,44 @@
+.hero {
+  padding-block: clamp(0.5rem, 3vw, 2.5rem);
+  border-block-end: 1px solid var(--c-border);
+  margin-block-end: var(--sp-4);
+
+  h1 {
+    font-size: clamp(2.15rem, 1.55rem + 2.8vw, 4.4rem);
+    letter-spacing: -0.045em;
+    line-height: 1.05;
+    max-width: 21ch;
+    hyphens: auto;
+    overflow-wrap: anywhere;
+  }
+}
+.project-status {
+  color: var(--c-text-mute);
+  font-size: 0.925rem;
+  overflow-wrap: anywhere;
+}
+.spec-contents {
+  columns: 17rem 2;
+
+  li { break-inside: avoid; }
+}
+.spec-body {
+  pre, .spec-table {
+    overflow-x: auto;
+  }
+  pre {
+    background: var(--c-surface-mute);
+    border: 1px solid var(--c-border);
+    border-radius: var(--r-md);
+    padding: var(--sp-4);
+  }
+  .heading-link {
+    color: inherit;
+    text-decoration-color: var(--c-border);
+  }
+  hr {
+    border: 0;
+    border-top: 1px solid var(--c-border);
+    margin-block: var(--sp-8);
+  }
+}

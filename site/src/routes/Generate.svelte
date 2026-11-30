@@ -8,8 +8,9 @@
   import { downloadBytes, downloadText } from "../lib/download.js";
   import { policyHtml } from "../lib/policyHtml.js";
   import { humanPolicyFilename, policyFilename, policyZip } from "../lib/policyZip.js";
-  import { t } from "../lib/i18n.svelte.js";
+  import { useLocale } from "../lib/i18n.svelte.js";
   import { assessCsafCapabilityText, createInitialV1Policy, csafExportBlock } from "../lib/v1Editor.js";
+  const { t } = useLocale();
 
   const initialPolicy = createInitialV1Policy();
   let policy = $state<CvdPolicyDocument>(initialPolicy);
@@ -177,33 +178,9 @@
 </script>
 
 <div class="stack">
-  <div class="prose">
-    <h1>{t("generate.v1_title")}</h1>
-    <p class="lead">{t("generate.v1_lead")}</p>
-    <div class="notice">
-      {t("generate.v1_notice_intro")}
-      <a href="https://datatracker.ietf.org/doc/html/draft-behring-cvd-policy-00">{t("draft.historical_00")}</a>.
-      {t("draft.local_01")}. {t("generate.v1_notice_change")}
-    </div>
-  </div>
 
   <div class="split">
     <div class="stack">
-      <div class="field">
-        <label for="policy-uri">{t("generate.policy_uri")}</label>
-        <input id="policy-uri" type="url" bind:value={policyUri} />
-        <p class="help">{t("generate.policy_uri_help")}</p>
-      </div>
-      <div class="field">
-        <label for="security-txt-uri">{t("generate.security_txt_uri")}</label>
-        <input id="security-txt-uri" type="url" bind:value={securityTxtUri} />
-      </div>
-      <div class="field">
-        <label for="human-policy-uri">{t("generate.human_policy_uri")}</label>
-        <input id="human-policy-uri" type="url" bind:value={humanPolicyUri} />
-        <p class="help">{t("generate.human_policy_uri_help")}</p>
-        {#if existingSecurityTxt.trim()}<p class="notice">{t("generate.human_policy_merge_note")}</p>{/if}
-      </div>
       <div class="editor-tabs" role="group" aria-label={t("generate.editor_mode")}>
         <button class="btn {editorMode === 'guided' ? 'btn-primary' : ''}" type="button" onclick={showGuided} disabled={editorMode === "json" && !result.policy} aria-pressed={editorMode === "guided"}>{t("generate.editor_guided")}</button>
         <button class="btn {editorMode === 'json' ? 'btn-primary' : ''}" type="button" onclick={showJson} disabled={editorMode === "guided" && !editorValid} aria-pressed={editorMode === "json"}>{t("generate.editor_json")}</button>
@@ -220,10 +197,26 @@
         <FileDrop onload={(text) => (raw = text)} accept="application/cvd-policy+json,application/json,.json" />
         <button class="btn" type="button" onclick={showGuided} disabled={!result.policy}>{t("generate.editor_apply_json")}</button>
       {/if}
+      <h2 class="u-m0">{t("generate.publication_urls")}</h2>
+      <div class="field">
+        <label for="policy-uri">{t("generate.policy_uri")}</label>
+        <input id="policy-uri" type="url" bind:value={policyUri} />
+        <p class="help">{t("generate.policy_uri_help")}</p>
+      </div>
+      <div class="field">
+        <label for="security-txt-uri">{t("generate.security_txt_uri")}</label>
+        <input id="security-txt-uri" type="url" bind:value={securityTxtUri} />
+      </div>
+      <div class="field">
+        <label for="human-policy-uri">{t("generate.human_policy_uri")}</label>
+        <input id="human-policy-uri" type="url" bind:value={humanPolicyUri} />
+        <p class="help">{t("generate.human_policy_uri_help")}</p>
+        {#if existingSecurityTxt.trim()}<p class="notice">{t("generate.human_policy_merge_note")}</p>{/if}
+      </div>
       <details>
         <summary>{t("generate.merge_existing")}</summary>
         <p class="help">{t("generate.merge_existing_help")}</p>
-        <textarea bind:value={existingSecurityTxt} spellcheck="false" placeholder="Contact: mailto:security@example.com"></textarea>
+        <textarea aria-label={t("generate.merge_existing")} bind:value={existingSecurityTxt} spellcheck="false" placeholder="Contact: mailto:security@example.com"></textarea>
         <FileDrop onload={(text) => (existingSecurityTxt = text)} accept="text/plain,.txt" />
       </details>
     </div>
@@ -231,7 +224,7 @@
     <div class="stack preview">
       <div class="row">
         <h2 class="u-m0">{t("generate.local_validation")}</h2>
-        <span class="badge {result.valid && editorReady ? 'badge-ok' : 'badge-err'}">{result.valid && editorReady ? t("generate.valid_v1") : t("validate.result_invalid")}</span>
+        <span role="status" class="badge {result.valid && editorReady ? 'badge-ok' : 'badge-err'}">{result.valid && editorReady ? t("generate.valid_v1") : t("validate.result_invalid")}</span>
       </div>
       <p class="help">{t("generate.local_scope")}</p>
       {#if csafCapability}
@@ -295,8 +288,8 @@
             <p class="help">{t("generate.zip_unavailable")}</p>
           {/if}
         </div>
-        <CodeBlock code={publication.securityTxt} title="security.txt" />
-        <CodeBlock code={`npx @cvd-policy/cli@0.6.0 check ${new URL(securityTxtUri).host}`} title={t("generate.network_check")} />
+        <CodeBlock code={publication.securityTxt} title="security.txt" copyable />
+        <CodeBlock code={`npx @cvd-policy/cli@0.6.0 check ${new URL(securityTxtUri).host}`} title={t("generate.network_check")} copyable />
         <p class="help">{t("generate.local_only")}</p>
       {/if}
     </div>

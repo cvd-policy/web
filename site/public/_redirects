@@ -1,5 +1,7 @@
-# Every real route is prerendered to its own index.html by
-# scripts/build-routes.mjs, and static files are matched before this rule. What
-# reaches it is genuinely nothing, so it answers 404 rather than serving the
-# start page under an invented address.
-/*    /404.html   404
+# Netlify normalizes paths before matching redirects. Do not add slash-only
+# redirects here: Pretty URLs must be enabled to redirect directory URLs.
+# https://docs.netlify.com/manage/routing/redirects/redirect-options/#trailing-slash
+/404.html     /404.html      404!
+/de/404.html  /de/404.html   404!
+/de/*         /de/404.html   404
+/*            /404.html      404

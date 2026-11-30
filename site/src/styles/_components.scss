@@ -78,7 +78,7 @@
 @media (pointer: coarse) {
   .btn-sm,
   .steps button,
-  .lang-toggle button {
+  .lang-toggle a {
     min-height: 2.75rem;
   }
 }
@@ -113,7 +113,7 @@ label {
 .multiselect-toggle {
   align-items: center;
   background: var(--c-surface);
-  border: 1px solid var(--c-border);
+  border: 1px solid var(--c-control-border);
   border-radius: var(--r-sm);
   cursor: pointer;
   display: flex;
@@ -230,7 +230,7 @@ textarea {
   width: 100%;
   max-width: 100%;
   background: var(--c-surface);
-  border: 1px solid var(--c-border);
+  border: 1px solid var(--c-control-border);
   border-radius: var(--r-sm);
   padding: var(--sp-2) var(--sp-3);
   min-height: 2.75rem;
@@ -379,7 +379,7 @@ legend {
 }
 
 .dropzone {
-  border: 2px dashed var(--c-border);
+  border: 2px dashed var(--c-control-border);
   border-radius: var(--r-md);
   padding: var(--sp-8);
   text-align: center;
@@ -692,18 +692,17 @@ legend {
   display: inline-flex;
   border: 1px solid var(--c-border);
   border-radius: var(--r-sm);
-  overflow: hidden;
-
-  button {
-    border: 0;
-    background: var(--c-surface);
+  a {
+    display: inline-grid;
+    place-items: center;
+    text-decoration: none;
     padding: var(--sp-1) var(--sp-3);
     min-height: 2.25rem;
     cursor: pointer;
     font-size: 0.85rem;
     color: var(--c-text-mute);
 
-    &[aria-pressed="true"] {
+    &[aria-current="page"] {
       background: var(--c-accent-soft);
       color: var(--c-text);
       font-weight: 600;

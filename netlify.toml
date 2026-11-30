@@ -18,11 +18,12 @@
   # Matches the version CI builds with.
   NODE_VERSION = "22"
 
-# Titles, descriptions and canonical URLs are baked into the HTML at build time,
-# so a preview would otherwise claim to be cvd-policy.eu. Netlify marks previews
-# noindex regardless; this just makes the pages honest about where they are.
+[build.processing.html]
+  pretty_urls = true
+
+# Keep production canonicals in preview HTML, but prevent indexing explicitly.
 [context.deploy-preview]
-  command = "SITE_URL=$DEPLOY_PRIME_URL npm run build"
+  command = "SITE_NOINDEX=1 npm run build"
 
 [context.branch-deploy]
-  command = "SITE_URL=$DEPLOY_PRIME_URL npm run build"
+  command = "SITE_NOINDEX=1 npm run build"

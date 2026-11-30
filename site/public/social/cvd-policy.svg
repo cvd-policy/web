@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <title>CVD Policy. A JSON document linked from security.txt.</title>
+  <path fill="#f4f7f5" d="M0 0h1200v630H0z"/>
+  <path fill="#244e4d" d="M0 0h1200v12H0z"/>
+  <path stroke="#b9cdcb" stroke-width="2" d="M82 462h1036"/>
+  <text fill="#1e3836" x="82" y="255" font-family="DejaVu Sans, sans-serif" font-size="104" font-weight="bold">CVD Policy</text>
+  <g fill="#315554" font-family="DejaVu Sans, sans-serif" font-size="33">
+    <text x="85" y="328">Machine-readable vulnerability</text>
+    <text x="85" y="374">disclosure policies</text>
+  </g>
+  <g font-family="DejaVu Sans Mono, monospace" fill="#244e4d" text-anchor="middle">
+    <path d="M793 150h232l74 74v180H793z" fill="#dbe9e5" stroke="#2d5f5d" stroke-width="3"/>
+    <path d="M1025 150v74h74" fill="none" stroke="#2d5f5d" stroke-width="3"/>
+    <text x="946" y="286" font-size="64">{ }</text>
+    <text x="946" y="345" font-size="26">JSON</text>
+    <path d="M946 503v-69m-11 11 11-11 11 11" stroke="#2d5f5d" stroke-width="3" fill="none"/>
+    <rect x="832" y="503" width="228" height="56" rx="8" fill="#e2eeeb"/>
+    <text x="946" y="540" font-size="24">security.txt</text>
+  </g>
+  <text fill="#315554" x="85" y="541" font-family="DejaVu Sans, sans-serif" font-size="29">cvd-policy.eu</text>
+</svg>

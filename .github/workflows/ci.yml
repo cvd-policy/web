@@ -42,7 +42,7 @@ jobs:
         env:
           CVD_SPEC_DIR: ${{ github.workspace }}/cvd-policy-spec
 
-      - name: Library, command line tool and site
+      - name: Library, command line tool and site (builds site before site tests)
         run: npm test
         env:
           CVD_SPEC_DIR: ${{ github.workspace }}/cvd-policy-spec
@@ -50,7 +50,5 @@ jobs:
       - name: Types
         run: npm run typecheck -w @cvd-policy/core
 
-      - name: Site
-        run: |
-          npm run check -w site
-          npm run build -w site
+      - name: Site types and translations
+        run: npm run check -w site

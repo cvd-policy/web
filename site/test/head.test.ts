@@ -26,7 +26,11 @@ describe("prerendered pages", () => {
     expect(html).toContain(`href="${routePath("home", lang)}"`);
     const modules = html.match(/<script type="module" src="\/assets\/[^"]+\.js"/g) ?? [];
     expect(modules, path).toHaveLength(isTool(id) ? 1 : 0);
-    if (isTool(id)) expect(html).toContain("<noscript>");
+    if (isTool(id)) {
+      expect(html).toContain("<noscript>");
+      // Reader guidance stays in the initial HTML but doesn't push the tool below it.
+      expect(html).toMatch(/<div id="tool" data-tool="[^"]+"[^>]*><\/div>[\s\S]*<h2 id="tool-help">/);
+    }
     expect(html).toContain(`property="og:locale" content="${lang === "de" ? "de_DE" : "en_GB"}"`);
     expect(html).toContain(`property="og:image" content="${ORIGIN}/social/cvd-policy.png"`);
     const json = html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)?.[1];

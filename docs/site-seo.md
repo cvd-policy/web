@@ -133,7 +133,8 @@ local output is needed as a production build.
 
 ### Rollout lab baseline (30 November 2026)
 
-Compared to `0d7ad38` using Node 22.23.5 builds, Chromium 158, localhost,
+Compared `0d7ad38` with the initial rollout commit `cc5c636`, before the
+tool layout follow-up. Used Node 22.23.5 builds, Chromium 158, localhost,
 the same production CSP, no throttling and a cold browser context. One load per
 page and viewport; collected after three seconds. Asset sizes are the bytes
 actually loaded, before compression and gzip-compressed locally (not wire

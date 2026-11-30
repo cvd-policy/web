@@ -16,9 +16,9 @@
 <div class="stack">
   <div class="split">
     <div class="stack">
-      <label class="choice"><input type="checkbox" bind:checked={legacy} /><span><span class="choice-title">{t("validate.legacy_title")}</span><br /><span class="choice-body">{t("validate.legacy_body")}</span></span></label>
       <div class="field"><label for="policy-input">{t("validate.policy_json")}</label><textarea id="policy-input" bind:value={raw} spellcheck="false" placeholder={"{"}></textarea></div>
       <FileDrop onload={(text, name) => { raw = text; filename = name; }} accept="application/cvd-policy+json,application/json,.json" />
+      <label class="choice"><input type="checkbox" bind:checked={legacy} /><span><span class="choice-title">{t("validate.legacy_title")}</span><br /><span class="choice-body">{t("validate.legacy_body")}</span></span></label>
     </div>
     <div class="stack">
       {#if result}

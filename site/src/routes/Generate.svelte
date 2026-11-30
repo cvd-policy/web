@@ -181,21 +181,6 @@
 
   <div class="split">
     <div class="stack">
-      <div class="field">
-        <label for="policy-uri">{t("generate.policy_uri")}</label>
-        <input id="policy-uri" type="url" bind:value={policyUri} />
-        <p class="help">{t("generate.policy_uri_help")}</p>
-      </div>
-      <div class="field">
-        <label for="security-txt-uri">{t("generate.security_txt_uri")}</label>
-        <input id="security-txt-uri" type="url" bind:value={securityTxtUri} />
-      </div>
-      <div class="field">
-        <label for="human-policy-uri">{t("generate.human_policy_uri")}</label>
-        <input id="human-policy-uri" type="url" bind:value={humanPolicyUri} />
-        <p class="help">{t("generate.human_policy_uri_help")}</p>
-        {#if existingSecurityTxt.trim()}<p class="notice">{t("generate.human_policy_merge_note")}</p>{/if}
-      </div>
       <div class="editor-tabs" role="group" aria-label={t("generate.editor_mode")}>
         <button class="btn {editorMode === 'guided' ? 'btn-primary' : ''}" type="button" onclick={showGuided} disabled={editorMode === "json" && !result.policy} aria-pressed={editorMode === "guided"}>{t("generate.editor_guided")}</button>
         <button class="btn {editorMode === 'json' ? 'btn-primary' : ''}" type="button" onclick={showJson} disabled={editorMode === "guided" && !editorValid} aria-pressed={editorMode === "json"}>{t("generate.editor_json")}</button>
@@ -212,6 +197,22 @@
         <FileDrop onload={(text) => (raw = text)} accept="application/cvd-policy+json,application/json,.json" />
         <button class="btn" type="button" onclick={showGuided} disabled={!result.policy}>{t("generate.editor_apply_json")}</button>
       {/if}
+      <h2 class="u-m0">{t("generate.publication_urls")}</h2>
+      <div class="field">
+        <label for="policy-uri">{t("generate.policy_uri")}</label>
+        <input id="policy-uri" type="url" bind:value={policyUri} />
+        <p class="help">{t("generate.policy_uri_help")}</p>
+      </div>
+      <div class="field">
+        <label for="security-txt-uri">{t("generate.security_txt_uri")}</label>
+        <input id="security-txt-uri" type="url" bind:value={securityTxtUri} />
+      </div>
+      <div class="field">
+        <label for="human-policy-uri">{t("generate.human_policy_uri")}</label>
+        <input id="human-policy-uri" type="url" bind:value={humanPolicyUri} />
+        <p class="help">{t("generate.human_policy_uri_help")}</p>
+        {#if existingSecurityTxt.trim()}<p class="notice">{t("generate.human_policy_merge_note")}</p>{/if}
+      </div>
       <details>
         <summary>{t("generate.merge_existing")}</summary>
         <p class="help">{t("generate.merge_existing_help")}</p>

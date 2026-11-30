@@ -29,10 +29,11 @@ export const en = {
   "common.hint_example": "Example:",
   "common.invalid_utf8": "The selected file is not valid UTF-8.",
   "tool.noscript": "This tool needs JavaScript to process files in your browser. The guide and specification work without it.",
+  "tool.help_title": "About this tool",
   "tool.loading": "Loading the browser tool…",
   "tool.load_error": "The tool could not load. Try reloading the page. The instructions above remain available.",
   "tool.leave": "Switch language and discard this tool’s current inputs? Export or copy your work first if you want to keep it.",
-  "tool.generate_scope": "Enter the HTTPS locations you control and complete the guided editor, or paste valid V1 JSON. Review the results before downloading them. The generator does not publish files, verify ownership or grant permission to test.",
+  "tool.generate_scope": "Enter the HTTPS locations you control. Review the results before downloading them. The generator does not publish files, verify ownership or grant permission to test.",
 
   "footer.funding":
     "This site is run by Skalvar Technologies UG (haftungsbeschränkt) in Wismar, Germany, which earns its money developing IT security software. The format, the library and this site work without our products and without us.",
@@ -273,7 +274,8 @@ export const en = {
   "generate.clear_state_help": "Your answers are held in this tab only and are gone when you close it.",
   "generate.unsaved_warning": "Your entries are not stored anywhere. Leaving this page discards them.",
   "generate.v1_title": "Generate a V1 CVD Policy",
-  "generate.v1_lead": "Build every V1 field in the guided editor, or work directly with JSON, then prepare files for the exact locations you control.",
+  "generate.v1_lead": "Create a policy in the guided editor or edit the JSON directly.",
+  "generate.publication_urls": "Publication addresses",
   "generate.policy_uri": "Policy URI",
   "generate.policy_uri_help": "Required, explicit HTTPS URI. There is no standardized default JSON path.",
   "generate.security_txt_uri": "security.txt URI",
@@ -436,7 +438,7 @@ export const en = {
   "validate.url_body":
     "A browser cannot fetch another domain's file without that domain allowing it, and routing the request through a server here would mean a server that sees which policies you check. It would also be a backend, which this site does not have. Use the command below instead.",
   "validate.v1_title": "Validate a CVD Policy",
-  "validate.v1_lead": "Paste JSON or open a local file. The validator checks format and semantics in your browser without uploading the file.",
+  "validate.v1_lead": "Paste JSON or open a file. The validator checks it locally in your browser.",
   "validate.legacy_title": "Legacy 0.x validation",
   "validate.legacy_body": "Opt in only for existing 0.1/0.2 documents.",
   "validate.policy_json": "Policy JSON",

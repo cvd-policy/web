@@ -30,10 +30,11 @@ export const de: Dict = {
   "common.hint_example": "Beispiel:",
   "common.invalid_utf8": "Die ausgewählte Datei ist kein gültiges UTF-8.",
   "tool.noscript": "Dieses Werkzeug benötigt JavaScript, um Dateien in Ihrem Browser zu verarbeiten. Anleitung und Spezifikation sind auch ohne JavaScript lesbar.",
+  "tool.help_title": "Hinweise zum Werkzeug",
   "tool.loading": "Das Werkzeug wird geladen …",
   "tool.load_error": "Das Werkzeug konnte nicht geladen werden. Laden Sie die Seite erneut. Die Anleitung oben bleibt verfügbar.",
   "tool.leave": "Sprache wechseln und die aktuellen Eingaben verwerfen? Exportieren oder kopieren Sie Ihre Arbeit vorher, wenn Sie sie behalten möchten.",
-  "tool.generate_scope": "Geben Sie die HTTPS-Adressen an, die Sie selbst kontrollieren, und füllen Sie den geführten Editor aus oder fügen Sie gültiges V1-JSON ein. Prüfen Sie die Ergebnisse vor dem Download. Der Generator veröffentlicht keine Dateien, prüft kein Eigentum und erteilt keine Testerlaubnis.",
+  "tool.generate_scope": "Geben Sie die HTTPS-Adressen an, die Sie selbst kontrollieren. Prüfen Sie die Ergebnisse vor dem Download. Der Generator veröffentlicht keine Dateien, prüft kein Eigentum und erteilt keine Testerlaubnis.",
 
   "footer.funding":
     "Diese Seite betreibt die Skalvar Technologies UG (haftungsbeschränkt) aus Wismar. Wir entwickeln Software für IT-Sicherheit und verdienen damit unser Geld. Format, Bibliothek und Seite lassen sich ohne unsere Produkte und ohne uns verwenden.",
@@ -293,7 +294,8 @@ export const de: Dict = {
   "generate.unsaved_warning":
     "Ihre Eingaben werden nirgends gespeichert. Verlassen Sie die Seite, sind sie verloren.",
   "generate.v1_title": "V1-CVD-Policy erzeugen",
-  "generate.v1_lead": "Erfassen Sie alle V1-Felder im geführten Editor oder bearbeiten Sie direkt das JSON. Anschließend bereiten Sie die Dateien für die von Ihnen kontrollierten Zielorte vor.",
+  "generate.v1_lead": "Erstellen Sie eine Policy im geführten Editor oder bearbeiten Sie das JSON direkt.",
+  "generate.publication_urls": "Adressen für die Veröffentlichung",
   "generate.policy_uri": "Policy-URI",
   "generate.policy_uri_help": "Erforderliche, ausdrücklich angegebene HTTPS-URI. Es gibt keinen standardisierten Standardpfad für die JSON-Datei.",
   "generate.security_txt_uri": "security.txt-URI",
@@ -458,7 +460,7 @@ export const de: Dict = {
   "validate.url_body":
     "Ein Browser darf die Datei einer fremden Domain nur abrufen, wenn diese es erlaubt. Der Umweg über einen eigenen Server hätte einen Preis: Er würde mitlesen, welche Policies Sie prüfen. Und er wäre ein Backend, das es hier nicht gibt. Nehmen Sie deshalb den Befehl unten.",
   "validate.v1_title": "CVD-Policy prüfen",
-  "validate.v1_lead": "Fügen Sie JSON ein oder öffnen Sie eine lokale Datei. Der Validator prüft Format und Semantik in Ihrem Browser, ohne die Datei zu übertragen.",
+  "validate.v1_lead": "Fügen Sie JSON ein oder öffnen Sie eine Datei. Die Prüfung läuft lokal in Ihrem Browser.",
   "validate.legacy_title": "Prüfung bisheriger 0.x-Versionen",
   "validate.legacy_body": "Nur für bestehende Dokumente der Versionen 0.1 und 0.2 einschalten.",
   "validate.policy_json": "Policy-JSON",
